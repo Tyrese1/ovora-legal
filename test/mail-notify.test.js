@@ -22,9 +22,12 @@ function signedRequest(value = event, { timestamp = Math.floor(Date.now() / 1000
     headers: { 'Content-Type': 'application/json', 'svix-id': id, 'svix-timestamp': String(timestamp), 'svix-signature': `v1,${signature}` },
   });
 }
-function interceptSend(response = () => Response.json({ id: 'notification_test' })) {
+const customer = { object: 'email', id: emailId, from: 'reader@example.test', text: 'Love the app', headers: { from: 'Reader <reader@example.test>' } };
+// Records outgoing sends only; the received-email lookup (GET) answers with `received`.
+function interceptSend(response = () => Response.json({ id: 'notification_test' }), received = customer) {
   const calls = [];
   mock.method(globalThis, 'fetch', async (url, options) => {
+    if ((options?.method ?? 'GET') === 'GET') return received instanceof Error ? Promise.reject(received) : Response.json(received);
     calls.push({ url, options, message: JSON.parse(options.body) });
     return response();
   });
@@ -111,4 +114,33 @@ test('rejects oversized payloads without making an outbound request', async () =
   const calls = interceptSend();
   assert.equal((await handleMailNotification(signedRequest({ ...event, extra: 'x'.repeat(65536) }), env)).status, 413);
   assert.equal(calls.length, 0);
+});
+
+// Shapes of the real mail seen 2026-11-09…11 (addresses and wording as received).
+const auth = (domain) => ({ 'authentication-results': `amazonses.com; spf=pass; dkim=pass header.i=@${domain}; dmarc=pass header.from=${domain};` });
+const scams = [
+  { from: 'o230172@gescairo.com', text: 'Votre publicité a enfreint… Meta Platforms Ireland Ltd.', headers: { from: '"Meta Marketing Pro" <o230172@gescairo.com>', ...auth('gescairo.com') } },
+  { from: 'noreply@toto.com', text: "Vérifier votre identité… L'équipe Meta Business", headers: { from: '"Meta for Business" <noreply@toto.com>', ...auth('toto.com') } },
+  { from: 'rlaplejckacvxvl@s.sellluna.com', text: 'Verified Badge nomination © 2026 Meta Platforms, Inc.', headers: { from: 'Badge Team <rlaplejckacvxvl@s.sellluna.com>', ...auth('s.sellluna.com') } },
+  { from: 'x@facebookmail.com', text: 'Meta Platforms', headers: { from: 'Facebook <x@facebookmail.com>', 'authentication-results': 'dmarc=fail header.from=facebookmail.com;' } },
+];
+const genuine = [
+  { from: 'noreply@developers.facebook.com', text: 'New Developer Alert. Meta Platforms, Inc.', headers: { from: '"Facebook" <noreply@developers.facebook.com>', ...auth('developers.facebook.com') } },
+  { from: 'feedback@ovora.help', text: 'Ovora feedback: saw you on Instagram, lovely app', headers: { from: 'Ovora feedback <feedback@ovora.help>', ...auth('ovora.help') } },
+  customer,
+];
+
+test('fake Meta notices get no alert; real Meta mail and customers still do', async () => {
+  for (const mail of scams) {
+    const calls = interceptSend(undefined, { object: 'email', id: emailId, ...mail });
+    assert.equal((await handleMailNotification(signedRequest(), env)).status, 204);
+    assert.equal(calls.length, 0, mail.from);
+    mock.restoreAll();
+  }
+  for (const mail of [...genuine, new Error('lookup down')]) {
+    const calls = interceptSend(undefined, mail instanceof Error ? mail : { object: 'email', id: emailId, ...mail });
+    assert.equal((await handleMailNotification(signedRequest(), env)).status, 204);
+    assert.equal(calls.length, 1, mail.from ?? 'failed lookup alerts anyway');
+    mock.restoreAll();
+  }
 });

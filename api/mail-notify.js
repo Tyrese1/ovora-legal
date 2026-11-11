@@ -2,6 +2,18 @@ import { Resend } from 'resend';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL = /^[^\s<>@,;]+@[^\s<>@,;]+\.[^\s<>@,;]+$/;
+const META_DOMAIN = /^(?:[a-z0-9-]+\.)*(?:facebook|facebookmail|meta|metamail|instagram|whatsapp)\.com$/;
+const META_NAME = /\b(?:meta|facebook|instagram|whatsapp|fb)\b/i;
+
+/** Fake Meta notices (ad "violations", badge/identity "verification") claim to be Meta from someone else's domain. */
+export function impersonatesMeta(mail) {
+  const from = String(mail.headers?.from ?? mail.from ?? '');
+  const domain = (from.match(/@([^\s<>@]+?)>?\s*$/)?.[1] ?? '').toLowerCase();
+  const auth = String(mail.headers?.['authentication-results'] ?? '');
+  if (META_DOMAIN.test(domain) && auth.includes(`dmarc=pass header.from=${domain};`)) return false;
+  return META_NAME.test(from.replace(/<[^>]*>/, '')) || /Meta Platforms/i.test(`${mail.text ?? ''} ${mail.html ?? ''}`);
+}
+
 const respond = (status) => new Response(null, {
   status,
   headers: { 'Cache-Control': 'no-store', ...(status === 405 ? { Allow: 'POST' } : {}) },
@@ -37,6 +49,11 @@ export async function handleMailNotification(request, env = process.env) {
   const forOvora = recipients.some((address) => typeof address === 'string' &&
     /^[^@\s<>]+@ovora\.help$/i.test(address.trim()));
   if (!forOvora || typeof data.email_id !== 'string' || !UUID.test(data.email_id)) return respond(204);
+
+  // Resend can't refuse inbound mail, so phishing is dropped here: no alert. If the lookup
+  // fails, alert anyway; a scam alert is better than missing a real customer.
+  const { data: mail } = await resend.emails.receiving.get(data.email_id).catch(() => ({}));
+  if (mail && impersonatesMeta(mail)) return respond(204);
 
   // A dashboard link requires the owner's Resend login. Never create public email-share links.
   const link = `https://resend.com/emails/${data.email_id}`;
