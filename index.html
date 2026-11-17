@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/today-720.webp" imagesrcset="assets/today-720.webp 720w, assets/today-1080.webp 1080w" imagesizes="(min-width: 900px) 340px, 68vw">
+<link rel="preload" as="image" href="assets/3d-hero-640.webp" imagesrcset="assets/3d-hero-640.webp 640w, assets/3d-hero-1280.webp 1280w" imagesizes="(min-width: 900px) 580px, 92vw">
 <link rel="stylesheet" href="home.css">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -67,14 +67,7 @@
     </div>
   </div>
   <div class="hero__art" data-hero-art>
-    <div class="hero__stage">
-      <figure class="device device--back">
-        <img src="assets/dark-720.webp" width="720" height="1564" alt="Ovora's Today screen in dark mode: the cycle ring with cycle day 14 at its centre.">
-      </figure>
-      <figure class="device device--front">
-        <img src="assets/today-720.webp" srcset="assets/today-720.webp 720w, assets/today-1080.webp 1080w" sizes="(min-width: 900px) 340px, 68vw" width="720" height="1564" fetchpriority="high" alt="Ovora's Today screen: the week strip, the cycle ring with living roses and cycle day 14 at its centre, the Edit today's log button and the Catch-up card.">
-      </figure>
-    </div>
+    <img class="render hero__render" src="assets/3d-hero-640.webp" srcset="assets/3d-hero-640.webp 640w, assets/3d-hero-1280.webp 1280w" sizes="(min-width: 900px) 580px, 92vw" width="640" height="665" fetchpriority="high" alt="Two phones running Ovora. In front, Today in light mode on cycle day 14, the fertile window, with the 3D cycle ring wrapped in roses. Behind, Today in dark mode on cycle day 24, after the Peak.">
   </div>
 </section>
 
@@ -85,27 +78,28 @@
     <div class="bento">
       <article class="cell cell--ring reveal">
         <div class="cell__text"><h3>Your cycle in one ring.</h3><p>Today shows your cycle day at the centre, with six living roses in the stage you charted that day.</p></div>
-        <div class="cell__shot"><div class="cell__screen"><img src="assets/today-720.webp" loading="lazy" decoding="async" width="720" height="1564" alt="The Today ring, cycle day 14, with roses at their stages around it."></div></div>
+        <div class="cell__shot"><div class="cell__screen"><img src="assets/today-v2-720.webp" loading="lazy" decoding="async" width="720" height="1280" alt="The Today ring on cycle day 14, a 3D ring wrapped in roses at their stages."></div></div>
       </article>
       <article class="cell cell--log reveal">
         <div class="cell__text"><h3>One minute a day.</h3><p>Note what you felt and saw. Ovora classifies the day and finds your Peak.</p></div>
-        <div class="cell__shot"><div class="cell__screen"><img src="assets/log-720.webp" loading="lazy" decoding="async" width="720" height="1564" alt="The day log: sensation and mucus appearance tiles."></div></div>
+        <div class="cell__shot"><div class="cell__screen"><img src="assets/log-v2-720.webp" loading="lazy" decoding="async" width="720" height="1280" alt="The day log: sensation, mucus appearance and bleeding, three of three answered."></div></div>
       </article>
       <article class="cell cell--cal reveal">
         <div class="cell__text"><h3>A month of rings.</h3><p>Every charted day becomes a ring in its stage colour, with period estimates dashed.</p></div>
-        <div class="cell__shot"><div class="cell__screen"><img src="assets/calendar-720.webp" loading="lazy" decoding="async" width="720" height="1565" alt="The calendar for October 2026, each charted day drawn as a ring."></div></div>
+        <div class="cell__shot"><div class="cell__screen"><img src="assets/calendar-v2-720.webp" loading="lazy" decoding="async" width="720" height="1280" alt="The calendar for November 2026, each charted day drawn as a ring."></div></div>
       </article>
       <article class="cell cell--ovo reveal">
         <div class="cell__text"><h3>Ask Ovo.</h3><p>A private AI coach that answers from an anonymised summary of your chart.</p></div>
-        <div class="cell__shot"><div class="cell__screen"><img src="assets/coach-720.webp" loading="lazy" decoding="async" width="720" height="1564" alt="Ovo answering the question What is the Peak day?"></div></div>
+        <div class="cell__shot"><div class="cell__screen"><img src="assets/coach-v2-720.webp" loading="lazy" decoding="async" width="720" height="1280" alt="Ovo answering the question What is the Peak day?"></div></div>
       </article>
       <article class="cell cell--pair reveal">
         <div class="cell__text"><h3>For both of you.</h3><p>Invite your partner with a private code. He sees what matters, in his own words, and can never edit your chart.</p></div>
         <img class="cell__art" src="assets/art-pairing.webp" loading="lazy" decoding="async" width="512" height="512" alt="">
       </article>
       <article class="cell cell--preg reveal">
-        <div class="cell__text"><h3>Pregnancy mode.</h3><p>Your week and day, your baby's size, and what's developing, with reads based on NHS guidance.</p></div>
-        <div class="cell__shot"><div class="cell__screen"><img src="assets/pregnancy-720.webp" loading="lazy" decoding="async" width="720" height="1565" alt="Pregnancy mode at 20 weeks, with the estimated due date."></div></div>
+        <span class="chip360"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><ellipse cx="12" cy="12" rx="10" ry="4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><g class="ox"><circle class="oy" cx="12" cy="12" r="2.3" fill="currentColor"/></g></svg>360°</span>
+        <div class="cell__text"><h3>Pregnancy mode.</h3><p>Your week and day, your baby in 3D, and what's developing, with reads based on NHS guidance.</p></div>
+        <div class="cell__shot"><div class="cell__screen"><img src="assets/preg_today-v2-720.webp" loading="lazy" decoding="async" width="720" height="1280" alt="Pregnancy mode at 24 weeks: the baby illustration with its 360° button, and the estimated due date."></div></div>
       </article>
     </div>
   </div>
@@ -119,9 +113,7 @@
   </div>
   <div class="wrap pin">
     <div class="pin__media">
-      <figure class="device device--pin">
-        <img src="assets/today-1080.webp" loading="lazy" decoding="async" width="1080" height="2347" alt="The Today screen at full size: cycle day 14 in the ring, six roses around it, a typical cycle of about 28 days, and today's Catch-up.">
-      </figure>
+      <img class="render render--pin" src="assets/3d-pin-420.webp" srcset="assets/3d-pin-420.webp 420w, assets/3d-pin-840.webp 840w" sizes="(min-width: 760px) 360px, 80vw" loading="lazy" decoding="async" width="420" height="722" alt="Today on a phone: cycle day 14 in the 3D ring, roses around it, a typical cycle of about 28 days, and today's Catch-up, the fertile window.">
     </div>
     <ol class="pin__beats">
       <li class="beat is-active">
@@ -146,21 +138,21 @@
     <h2 id="patterns-h" class="reveal reveal--wipe"><span>Learn your patterns.</span></h2>
     <p class="lead reveal">Cycle lengths, Peak history and mood across the cycle. Period forecasts learn from your last cycles, and alerts count down to what's next.</p>
   </div>
-  <div class="gallery reveal" role="list" aria-label="Screens of the chart, calendar and insights">
-    <figure class="device" role="listitem">
-      <img src="assets/log-720.webp" loading="lazy" decoding="async" width="720" height="1564" alt="The day log, one card per question.">
-      <figcaption>One card per question.</figcaption>
+  <div class="gallery reveal" role="list" aria-label="Screens of the log, chart, calendar and insights">
+    <figure class="shot" role="listitem">
+      <img class="render" src="assets/3d-log-330.webp" srcset="assets/3d-log-330.webp 330w, assets/3d-log-660.webp 660w" sizes="290px" loading="lazy" decoding="async" width="330" height="566" alt="The day log, three questions, each one tap.">
+      <figcaption>Three taps, one day logged.</figcaption>
     </figure>
-    <figure class="device" role="listitem">
-      <img src="assets/chart-720.webp" loading="lazy" decoding="async" width="720" height="1564" alt="The August chart in the stamp method, with each day's mark.">
+    <figure class="shot" role="listitem">
+      <img class="render" src="assets/3d-chart-330.webp" srcset="assets/3d-chart-330.webp 330w, assets/3d-chart-660.webp 660w" sizes="290px" loading="lazy" decoding="async" width="330" height="566" alt="The November chart in the stamp method, with each day's mark.">
       <figcaption>Coloured stamps or the traditional Billings signs.</figcaption>
     </figure>
-    <figure class="device" role="listitem">
-      <img src="assets/calendar-720.webp" loading="lazy" decoding="async" width="720" height="1565" alt="The calendar of rings for October.">
+    <figure class="shot" role="listitem">
+      <img class="render" src="assets/3d-calendar-330.webp" srcset="assets/3d-calendar-330.webp 330w, assets/3d-calendar-660.webp 660w" sizes="290px" loading="lazy" decoding="async" width="330" height="566" alt="The calendar of rings for November.">
       <figcaption>Tap the month for the whole year.</figcaption>
     </figure>
-    <figure class="device" role="listitem">
-      <img src="assets/insights-learn-720.webp" loading="lazy" decoding="async" width="720" height="1565" alt="Insights: how Ovora learns you, with cycle lengths and Peak days from the last three cycles.">
+    <figure class="shot" role="listitem">
+      <img class="render" src="assets/3d-insights-330.webp" srcset="assets/3d-insights-330.webp 330w, assets/3d-insights-660.webp 660w" sizes="290px" loading="lazy" decoding="async" width="330" height="566" alt="Insights: regular cycles, a Billings tip, and how Ovora learns you from the last three cycles.">
       <figcaption>How Ovora learns you, cycle by cycle.</figcaption>
     </figure>
   </div>
@@ -176,9 +168,7 @@
       <p class="note reveal">Responses are educational, not medical advice.</p>
       <p class="more-line reveal"><a class="more" href="privacy.html">How Ovo handles your chart <span aria-hidden="true">›</span></a></p>
     </div>
-    <figure class="device device--lg reveal" data-parallax="-0.05">
-      <img src="assets/coach-chat-720.webp" loading="lazy" decoding="async" width="720" height="1565" alt="Ovo explaining today's reading on cycle day 14 and why the Peak is likely near, with follow-up questions below.">
-    </figure>
+    <img class="render render--lg reveal" data-parallax="-0.05" src="assets/3d-ovo-420.webp" srcset="assets/3d-ovo-420.webp 420w, assets/3d-ovo-840.webp 840w" sizes="(min-width: 760px) 380px, 80vw" loading="lazy" decoding="async" width="420" height="729" alt="Ovo answering What is the Peak day?: the last slippery day, confirmed the next morning, and today, cycle day 14, could be it.">
   </div>
 </section>
 
@@ -188,16 +178,13 @@
     <div class="panel__copy">
       <h2 id="preg-h" class="reveal reveal--wipe"><span>When you're pregnant, Ovora changes with you.</span></h2>
       <p class="lead reveal">Your week and day, your baby's size from poppy seed to pumpkin, what's developing, and check-in trends, with reads based on NHS guidance.</p>
-      <p class="lead reveal">The estimated due date sits on Today, every week has a short deck of cards, and your cycle history is kept for afterwards.</p>
+      <p class="lead reveal">Turn your baby all the way round in 3D, week by week, and tap for a little kick. The estimated due date sits on Today, every week has a short deck of cards, and your cycle history is kept for afterwards.</p>
+      <p class="note reveal">Illustrations, not a live view.</p>
       <p class="more-line reveal"><a class="more" href="privacy.html#pregnancy">Pregnancy mode and your data <span aria-hidden="true">›</span></a></p>
     </div>
-    <div class="panel__art">
-      <figure class="device device--p2 reveal" data-parallax="-0.04">
-        <img src="assets/size-720.webp" loading="lazy" decoding="async" width="720" height="1565" alt="Your week: week 20, about the size of a banana, with approximate length and typical weight.">
-      </figure>
-      <figure class="device device--p1 reveal" data-parallax="-0.04">
-        <img src="assets/pregnancy-720.webp" loading="lazy" decoding="async" width="720" height="1565" alt="Pregnancy mode on Today: 20 weeks and 0 days, trimester 2, estimated due date 13 March 2027, and the Log today button.">
-      </figure>
+    <div class="panel__art reveal" data-parallax="-0.04">
+      <span class="chip360"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><ellipse cx="12" cy="12" rx="10" ry="4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><g class="ox"><circle class="oy" cx="12" cy="12" r="2.3" fill="currentColor"/></g></svg>360°</span>
+      <img class="render" src="assets/3d-preg3-640.webp" srcset="assets/3d-preg3-640.webp 640w, assets/3d-preg3-1280.webp 1280w" sizes="(min-width: 860px) 560px, 92vw" loading="lazy" decoding="async" width="640" height="489" alt="Three phones in pregnancy mode at 24 weeks. In the middle, the 360° view: the baby illustration you drag to turn and tap for a kick. Left, pregnancy Today with the baby and the estimated due date. Right, the week's card: room to grow, about the size of an ear of corn.">
     </div>
   </div>
 </section>
@@ -205,9 +192,7 @@
 <!-- ───────── Chapter: Partner ───────── -->
 <section class="chapter chapter--partner" id="partner" aria-labelledby="partner-h">
   <div class="wrap split split--rev">
-    <figure class="device device--lg reveal" data-parallax="-0.05">
-      <img src="assets/partner-720.webp" loading="lazy" decoding="async" width="720" height="1564" alt="Connect your partner: a sharing code that stops working after 24 hours, with Copy, Share and Generate new code buttons.">
-    </figure>
+    <img class="render render--lg reveal" data-parallax="-0.05" src="assets/3d-partner-420.webp" srcset="assets/3d-partner-420.webp 420w, assets/3d-partner-840.webp 840w" sizes="(min-width: 760px) 380px, 80vw" loading="lazy" decoding="async" width="420" height="724" alt="Connect your partner: your sharing code (hidden here), valid for 24 hours, with Copy, Share and Generate new code.">
     <div class="split__copy">
       <h2 id="partner-h" class="reveal reveal--wipe"><span>Connect with care.</span></h2>
       <p class="lead reveal">Invite your partner with a private code. He sees what matters, in wording written for him, gets his own alerts, and can never edit your chart.</p>
