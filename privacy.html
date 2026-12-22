@@ -92,7 +92,7 @@ and <a href="https://firebase.google.com/support/privacy">Firebase's privacy doc
     <tr><td>Your encryption key, locked with your pairing code (only if you create a pairing code)</td><td>Google Firestore</td><td>So your partner's phone can read your chart</td></tr>
     <tr><td>Anonymous identifier</td><td>Google Firebase Authentication</td><td>Names your documents so the right phone reads them</td></tr>
     <tr><td>Subscription status</td><td>RevenueCat</td><td>Confirms whether Ovora Plus is active</td></tr>
-    <tr><td>Optional crash diagnostics, app milestones, installation identifiers and approximate location inferred from IP</td><td>Google Firebase Crashlytics and Google Analytics; PostHog (app milestones only, no location)</td><td>Find crashes, count installs, and improve onboarding and subscription flows, only if you allow diagnostics</td></tr>
+    <tr><td>Optional crash diagnostics, app milestones, installation identifiers and approximate location inferred from IP</td><td>Google Firebase Crashlytics and Google Analytics; PostHog (app milestones only, no location)</td><td>Find crashes, count installs and purchases, and improve onboarding and subscription flows, only if you allow diagnostics</td></tr>
     <tr><td>App verification and configuration requests</td><td>Google Firebase App Check and Remote Config; Apple App Attest or Google Play Integrity</td><td>Protect the service and retrieve supported versions, app settings and feature availability</td></tr>
     <tr><td>Questions you type to the Coach, with a one-line summary of where you are in your cycle</td><td>Google Gemini API</td><td>To generate an answer</td></tr>
   </tbody>
@@ -115,9 +115,9 @@ network IP address for measurement; Google says it discards the raw IP after use
 not include cycle days, symptoms, observations, your goal, names, notes, or chat messages. Ovora
 does not attach its Firebase Authentication identifier to analytics or crash reports. Analytics is
 not used to show you ads or to track you across other apps.</p>
-<p><strong>We count installs, not what you log.</strong> If you allow diagnostics, the first time you
-open Ovora is counted as an install, including whether it came from one of our own ads on Google.
-This helps us run and improve the service. Your logs, your chart and your health data are never part
+<p><strong>We count installs and purchases, not what you log.</strong> If you allow diagnostics, the
+first time you open Ovora is counted as an install, and buying Ovora Plus is counted as a purchase,
+including whether they came from one of our own ads on Google. This helps us run and improve the service. Your logs, your chart and your health data are never part
 of it.</p>
 <p>Separately, Firebase Authentication processes IP addresses to provide anonymous sign-in and
 help prevent abuse. Google says it retains logged authentication IP addresses for a few weeks.
