@@ -34,8 +34,8 @@ to destroy it. Everything below describes what the app actually does.</p>
     <li>If you pair with a partner, your key is shared through our server, locked with your pairing
       code, so that their phone can read your chart. Read <a href="#pairing">Pairing</a> below for
       what that means.</li>
-    <li>We do not sell your data, share it with data brokers, or use it for advertising. There is no
-      advertising or cross-app tracking in the app. Optional diagnostics are described below.</li>
+    <li>We do not sell your data or share it with data brokers, and we never use what you log for
+      advertising. There is no advertising or cross-app tracking in the app. Optional diagnostics are described below.</li>
     <li><strong>Delete everything</strong> in Settings removes the copy on your phone, the encrypted
       copy on the server, and the anonymous identifier it was filed under.</li>
   </ul>
@@ -92,7 +92,7 @@ and <a href="https://firebase.google.com/support/privacy">Firebase's privacy doc
     <tr><td>Your encryption key, locked with your pairing code (only if you create a pairing code)</td><td>Google Firestore</td><td>So your partner's phone can read your chart</td></tr>
     <tr><td>Anonymous identifier</td><td>Google Firebase Authentication</td><td>Names your documents so the right phone reads them</td></tr>
     <tr><td>Subscription status</td><td>RevenueCat</td><td>Confirms whether Ovora Plus is active</td></tr>
-    <tr><td>Optional crash diagnostics, app milestones, installation identifiers and approximate location inferred from IP</td><td>Google Firebase Crashlytics and Google Analytics; PostHog (app milestones only, no location)</td><td>Find crashes and improve onboarding and subscription flows, only if you allow diagnostics</td></tr>
+    <tr><td>Optional crash diagnostics, app milestones, installation identifiers and approximate location inferred from IP</td><td>Google Firebase Crashlytics and Google Analytics; PostHog (app milestones only, no location)</td><td>Find crashes, count installs, and improve onboarding and subscription flows, only if you allow diagnostics</td></tr>
     <tr><td>App verification and configuration requests</td><td>Google Firebase App Check and Remote Config; Apple App Attest or Google Play Integrity</td><td>Protect the service and retrieve supported versions, app settings and feature availability</td></tr>
     <tr><td>Questions you type to the Coach, with a one-line summary of where you are in your cycle</td><td>Google Gemini API</td><td>To generate an answer</td></tr>
   </tbody>
